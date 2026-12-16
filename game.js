@@ -7,13 +7,13 @@
     let musicTimer = null;
     let step = 0;
 
-    const percussionPattern =;
-    const melodyPattern = [
+    const percussionPattern = new Array(1, 0, 1, 0, 2, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0);
+    const melodyPattern = new Array(
       0, 0, 349.23, 392.00, 440.00, 0, 392.00, 0, 329.63, 0, 261.63, 0, 0, 0, 0, 0,
       0, 0, 349.23, 392.00, 440.00, 0, 392.00, 0, 329.63, 0, 392.00, 0, 440.00, 0, 0, 0,
       0, 0, 349.23, 392.00, 440.00, 0, 392.00, 0, 329.63, 0, 261.63, 0, 0, 0, 0, 0,
       0, 0, 293.66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    ];
+    );
 
     function initContext() {
       if (!ctx) {
@@ -184,10 +184,10 @@
     shootCooldown: 0,
     hammerCooldown: 0,
     invulnTicks: 0,
-    enemies: [],
-    bonuses: [],
-    pits: [],
-    projectiles: [],
+    enemies: new Array(),
+    bonuses: new Array(),
+    pits: new Array(),
+    projectiles: new Array(),
     loopId: null,
     statusMessage: "Система в норме."
   };
@@ -228,14 +228,16 @@
     state.playerX = GAME_CONFIG.player.startX;
     state.facing = 1;
     state.jumpTicksLeft = 0;
-    state.projectiles = [];
+    state.projectiles = new Array();
     state.invulnTicks = 15;
 
-    state.pits = template.pits.map((p) => ({ ...p }));
-    state.bonuses = template.bonuses.map((b, idx) => ({ id: "b_" + idx, x: b.x, collected: false }));
-    state.enemies = template.enemies.map((e, idx) => ({
-      id: "e_" + idx, type: e.type, x: e.x, hp: e.hp, speed: e.speed, dir: e.dir
-    }));
+    state.pits = template.pits.map(function (p) { return { start: p.start, end: p.end }; });
+    state.bonuses = template.bonuses.map(function (b, idx) {
+      return { id: "b_" + idx, x: b.x, collected: false };
+    });
+    state.enemies = template.enemies.map(function (e, idx) {
+      return { id: "e_" + idx, type: e.type, x: e.x, hp: e.hp, speed: e.speed, dir: e.dir };
+    });
 
     dom.levelBg.className = "level-bg " + template.bgClass;
     dom.levelBanner.textContent = template.banner;
@@ -283,5 +285,3 @@
         T2Audio.playSfx("jump");
       }
     } else if (action === "shoot") {
-      if (state.shootCooldown === 0) {
-        state.projectiles.push({ x: state.playerX + (state.facing === 1 ? 3 : -3), dir: state.facing });
