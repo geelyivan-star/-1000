@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Терминатор Т-1000 — Команда 18</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="game-wrapper">
+    <header class="hud" id="hud" aria-live="polite">
+      <div class="hud-item">
+        <span class="hud-label">ЖИЗНИ:</span>
+        <span id="ui-lives" class="hud-value">❤️❤️❤️</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ЗАРЯД:</span>
+        <span id="ui-energy" class="hud-value">100%</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ЛОКАЦИЯ:</span>
+        <span id="ui-level" class="hud-value">1. ГОРОД</span>
+      </div>
+      <button id="btn-sound" class="btn-sound" type="button">🔊 ЗВУК: ВКЛ</button>
+    </header>
+
+    <main class="screen-container">
+      <section id="screen-start" class="screen active">
+        <div class="starfield" aria-hidden="true"></div>
+        <div class="spaceship" aria-hidden="true">🛸</div>
+        <div class="retro-box">
+          <p class="team-badge">КОМАНДА 18 // T2 JUDGEMENT EDITION</p>
+          <h1 class="game-title">ТЕРМИНАТОР<br>Т-1000</h1>
+          <p class="game-desc">
+            Пройди Город, Дорогу и Стоянку под легендарный саундтрек. Уничтожь киборгов и разнеси Босса!
+          </p>
+          <ul class="controls-hint">
+            <li>⬅️ ➡️ / A D — Движение</li>
+            <li>⬆️ / W / Пробел — Прыжок (не падай в ямы!)</li>
+            <li>🔫 F / Enter — Выстрел</li>
+            <li>🔨 E / Shift — Суперудар кувалдой</li>
+          </ul>
+          <button id="btn-start" class="btn btn-primary" type="button">
+            СТАРТ МИССИИ
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen" hidden>
+        <div id="level-bg" class="level-bg level-city">
+          <div class="level-banner" id="level-banner">УРОВЕНЬ 1: НОЧНОЙ ГОРОД</div>
+          <div id="game-world" class="game-world">
+            🤖</div>
+            <div id="hammer-wave" class="hammer-wave" hidden>💥🔨</div>
+            <div id="exit-portal" class="exit-portal" hidden>🚪</div>
+          </div>
+          <div class="ground-strip" id="ground-strip"></div>
+        </div>
+
+        <div id="status-log" class="status-log">Система в норме. Вперед!</div>
+
+        <div class="controls-panel" role="group" aria-label="Управление персонажем">
+          <div class="controls-move">
+            <button type="button" class="btn btn-ctrl" data-action="left">⬅️</button>
+            <button type="button" class="btn btn-ctrl" data-action="right">➡️</button>
+            <button type="button" class="btn btn-ctrl" data-action="jump">⬆️ Прыжок</button>
+          </div>
+          <div class="controls-combat">
+            <button type="button" class="btn btn-ctrl btn-shoot" data-action="shoot">🔫 Выстрел</button>
+            <button type="button" class="btn btn-ctrl btn-hammer" data-action="hammer">🔨 Кувалда</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-end" class="screen" hidden>
+        <div class="starfield" aria-hidden="true"></div>
+        <div class="retro-box">
+          <h2 id="end-title" class="game-title">МИССИЯ ЗАВЕРШЕНА</h2>
+          <p id="end-reason" class="game-desc">Все роботы уничтожены!</p>
+          <div class="stats-summary">
+            <p>Пройдено уровней: <strong id="end-levels">0</strong></p>
+            <p>Уничтожено врагов: <strong id="end-kills">0</strong></p>
+          </div>
+          <p class="restart-hint">Нажмите клавишу <strong>Delete</strong> или кнопку ниже</p>
+          <button id="btn-restart" class="btn btn-primary" type="button">
+            ИГРАТЬ СНОВА [DEL]
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
